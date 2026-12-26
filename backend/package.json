@@ -8,9 +8,9 @@
     "dev": "nodemon server.js",
     "seed": "node src/seedPostgres.js",
     "seed:comprehensive": "node src/seedPostgres.js",
-    "verify:api": "node src/testInventoryAPI.js",
-    "test:reports": "node test-rep.js",
-    "test:download": "node test-dl.js"
+    "verify:api": "node scripts/testInventoryAPI.js",
+    "test:reports": "node scripts/test-rep.js",
+    "test:download": "node scripts/test-dl.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

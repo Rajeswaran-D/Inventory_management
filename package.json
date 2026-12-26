@@ -11,7 +11,9 @@
     "build:frontend": "cd frontend && npm run build",
     "electron:start": "npm run build:frontend && electron .",
     "build:exe": "npm run build:frontend && electron-builder --win",
-    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install"
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "db:check": "node scripts/check_db.js",
+    "db:clean": "node scripts/clean-db.js"
   },
   "build": {
     "appId": "com.inventory.billing.system",
@@ -26,13 +28,14 @@
       "backend/**/*",
       "frontend/dist/**/*",
       "!backend/node_modules/**",
-      "!backend/database.sqlite",
-      "!backend/error.log",
+      "!backend/database.sqlite*",
+      "!backend/*.sqlite*",
+      "!backend/*.db*",
+      "!backend/*.log",
       "!backend/scratch/**",
+      "!backend/scripts/**",
       "!backend/.env",
-      "!backend/debug_db.js",
-      "!backend/test-*.js",
-      "!backend/test_*.js"
+      "!backend/.env.*"
     ],
     "extraResources": [
       {

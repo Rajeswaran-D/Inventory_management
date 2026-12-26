@@ -18,22 +18,40 @@ Inventory and billing system for an envelope manufacturing workflow. The active 
 ## Project Structure
 
 ```text
-inventory-management/
+Inventory_management/
 ├── backend/
+│   ├── scripts/             # API & database test/debug scripts
 │   ├── src/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── lib/
-│   │   ├── middleware/
-│   │   ├── utils/
+│   │   ├── config/          # Catalog & product configurations
+│   │   ├── controllers/     # Express route handlers
+│   │   ├── data/            # Static product definitions
+│   │   ├── lib/             # Database wrapper, auth & store helpers
+│   │   ├── middleware/      # JWT & role-based auth middleware
+│   │   ├── routes/          # API route definitions
+│   │   ├── utils/           # Mailer & utility helpers
+│   │   ├── autoSeed.js
+│   │   ├── autoSeedUsers.js
 │   │   └── seedPostgres.js
+│   ├── .env.example
 │   ├── package.json
+│   ├── schema.sql
 │   └── server.js
+├── build/                   # Electron app icons & icon builder
+├── docs/
+│   ├── auth/                # Authentication & RBAC documentation
+│   ├── guides/              # Setup, architecture & testing guides
+│   ├── reports/             # Implementation summaries & audit reports
+│   └── archive/             # Legacy Python prototype archive
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   ├── .env.example
 │   ├── package.json
 │   └── vite.config.js
-├── POSTGRESQL_SETUP.md
+├── scripts/                 # Root database maintenance scripts
+├── main.js                  # Electron main process
+├── preload.js               # Electron preload bridge
+├── package.json
 └── README.md
 ```
 
